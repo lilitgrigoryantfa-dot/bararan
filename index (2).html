@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Երկրաչափական տերմինների բառարան</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;600;700&family=Noto+Serif+Armenian:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f3ec; --card:#fffdf8; --ink:#1f2a44; --muted:#5d6678; --line:#e2dccd;
+  --accent:#d9480f; --geo:#0f7b72; --geo2:#6741d9; --soft:#eef4f3;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Noto Sans Armenian",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55}
+header{padding:24px 28px 16px;border-bottom:1px solid var(--line);background:var(--card);display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header h1{font-family:"Noto Serif Armenian",Georgia,serif;margin:0;font-size:28px;letter-spacing:.2px}
+header p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.badge{font-size:12px;color:var(--muted);border:1px dashed var(--line);border-radius:999px;padding:4px 12px}
+.layout{display:grid;grid-template-columns:300px 1fr;min-height:calc(100vh - 96px)}
+aside{border-right:1px solid var(--line);padding:18px 16px;background:var(--card);position:sticky;top:0;height:100vh;overflow:auto}
+.search{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--paper);color:var(--ink)}
+.search:focus{outline:2px solid var(--geo);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:3px 11px;font:inherit;font-size:13px;cursor:pointer;color:var(--muted)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.count{font-size:12px;color:var(--muted);margin:0 4px 8px}
+.list{list-style:none;margin:0;padding:0}
+.list a{display:block;padding:8px 12px;border-radius:10px;color:inherit;text-decoration:none;border-left:3px solid transparent}
+.list a:hover{background:var(--paper)}
+.list a.active{background:var(--soft);border-left-color:var(--geo);font-weight:600}
+.list small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+.empty{color:var(--muted);font-size:14px;padding:8px 12px}
+main{padding:26px 34px 40px;max-width:1200px}
+.topic{display:inline-block;font-size:12px;font-weight:600;color:var(--geo);background:var(--soft);border-radius:6px;padding:2px 9px;margin-bottom:8px}
+h2{font-family:"Noto Serif Armenian",Georgia,serif;font-size:32px;margin:0 0 4px;line-height:1.25}
+.tr{color:var(--muted);font-size:14px;margin-bottom:16px}
+.tr b{font-weight:600;color:var(--ink)}
+.detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start}
+.audio{display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.play{display:inline-flex;align-items:center;gap:8px;border:none;border-radius:999px;padding:10px 18px;background:var(--accent);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.play:disabled{background:#c9c3b6;cursor:not-allowed}
+.play svg{width:16px;height:16px}
+.astatus{font-size:13px;color:var(--muted)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.box h3{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);font-weight:600}
+.box p{margin:0;font-size:16.5px}
+.v{position:relative;display:inline-block;font-style:italic}
+.v::after{content:"→";position:absolute;left:50%;top:-.78em;transform:translateX(-50%);font-size:.72em;font-style:normal;line-height:1}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.fig svg{width:100%;height:auto;display:block;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:10px}
+.fig svg.rot{cursor:grab}
+.fighead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:2px 4px 10px}
+.hint{font-size:13.5px;color:var(--muted)}
+.reset{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:5px 11px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink);white-space:nowrap}
+.params{display:grid;gap:8px;margin-top:10px}
+.params:empty{display:none}
+.prm{display:grid;grid-template-columns:150px 1fr 52px;align-items:center;gap:10px;font-size:14px;background:var(--paper);border-radius:10px;padding:6px 12px}
+.prm input{width:100%;accent-color:var(--geo)}
+.prm output{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:4px 10px;font:inherit;font-size:13px;cursor:pointer}
+.seg button.on{background:var(--geo);color:#fff;border-color:var(--geo)}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px}
+.ro{background:var(--paper);border-radius:10px;padding:8px 12px}
+.ro>span{display:block;font-size:12px;color:var(--muted);padding-top:2px}
+.ro b{font-size:17px;font-variant-numeric:tabular-nums}
+/* svg */
+.base{stroke:var(--ink);stroke-width:2;fill:none}
+.thin{stroke:var(--ink);stroke-width:1.2;fill:none;opacity:.55}
+.tri{stroke:var(--ink);stroke-width:2;fill:rgba(15,123,114,.06);stroke-linejoin:round}
+.geo{stroke:var(--geo);stroke-width:3;fill:none;stroke-linecap:round}
+.geo2{stroke:var(--geo2);stroke-width:3.2;fill:none;stroke-linecap:round}
+.dash{stroke:var(--muted);stroke-width:1.6;stroke-dasharray:6 5;fill:none}
+.bad{stroke:var(--accent);stroke-width:1.8;stroke-dasharray:7 5;fill:none}
+.hid{stroke:var(--ink);stroke-width:1.4;stroke-dasharray:5 5;fill:none;opacity:.6}
+.face{fill:rgba(15,123,114,.10);stroke:none}
+.solidfill{fill:#e4efec;stroke:#e4efec;stroke-width:.8}
+.solidfill2{fill:#d5e7e3;stroke:none}
+.edge{stroke:var(--ink);stroke-width:2.2;fill:none;stroke-linejoin:round}
+.axis{stroke:var(--muted);stroke-width:1.6;fill:none}
+.tick{stroke:var(--ink);stroke-width:2}
+.arc1{stroke:var(--accent);stroke-width:2.4;fill:rgba(217,72,15,.10)}
+.arc2{stroke:var(--geo2);stroke-width:2.4;fill:rgba(103,65,217,.10)}
+.arcbig{stroke:var(--geo2);stroke-width:7;fill:none;stroke-linecap:round;opacity:.45}
+.fill1{fill:rgba(15,123,114,.22);stroke:var(--geo);stroke-width:2.4}
+.fill2{fill:rgba(103,65,217,.16);stroke:var(--geo2);stroke-width:2}
+.rmark{stroke:var(--ink);stroke-width:1.6;fill:none}
+.cdot{fill:var(--ink)}
+.gdot{fill:var(--geo)}
+.lbl{font-family:"Noto Sans Armenian",system-ui,sans-serif;font-weight:700;font-size:17px;fill:var(--ink);paint-order:stroke;stroke:#fffdf8;stroke-width:4px;text-anchor:middle;dominant-baseline:central}
+.lbl.sm{font-size:13px;font-weight:600;fill:var(--muted)}
+.lbl.g{fill:var(--geo)} .lbl.p{fill:var(--geo2)} .lbl.r{fill:var(--accent)}
+.handle{cursor:grab}
+.handle .hit{fill:transparent}
+.handle .pt{fill:var(--accent);stroke:#fff;stroke-width:2.5}
+.handle:hover .pt{r:9}
+.dragging,.dragging .handle{cursor:grabbing}
+.hdr-r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.aboutbtn{font:inherit;font-size:14px;font-weight:600;color:var(--geo);text-decoration:none;border:1px solid var(--geo);border-radius:999px;padding:5px 14px}
+.aboutbtn:hover,.aboutbtn.on{background:var(--geo);color:#fff}
+#aboutview h2{margin-bottom:14px}
+.about-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px;align-items:start}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.stat b{display:block;font-size:30px;color:var(--geo);line-height:1.1}
+.stat span{font-size:13px;color:var(--muted)}
+.box ul,.box ol{margin:6px 0 0;padding-left:22px;font-size:16px}
+.box li{margin:3px 0}
+.people{list-style:none;padding:0!important}
+.people li{break-inside:avoid}
+.qr{text-align:center}
+.qr svg{display:block;margin:6px auto 8px;width:150px;height:150px}
+.qr small{color:var(--muted);word-break:break-all}
+@media (max-width:900px){.about-grid{grid-template-columns:1fr}.people{columns:1}}
+footer{color:var(--muted);font-size:13px;margin-top:28px}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  aside{border-right:none;border-bottom:1px solid var(--line);position:static;height:auto;max-height:46vh}
+  .detail{grid-template-columns:1fr}
+  main{padding:20px 16px 32px}
+  .prm{grid-template-columns:110px 1fr 46px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Երկրաչափական տերմինների բառարան</h1>
+    <p>Լսիր, կարդա, փորձիր․ փոխիր գծագիրը և տես, թե ինչ է մնում անփոփոխ</p>
+  </div>
+  <div class="hdr-r"><span class="badge">Այրումի միջնակարգ դպրոց · 10-րդ դասարան</span><a class="aboutbtn" id="aboutbtn" href="#nakhagci-masin">Նախագծի մասին</a></div>
+</header>
+
+<div class="layout">
+  <aside>
+    <input class="search" id="q" type="search" placeholder="Որոնել տերմին…" aria-label="Որոնել տերմին">
+    <div class="chips" id="chips"></div>
+    <div class="count" id="count"></div>
+    <ul class="list" id="list"></ul>
+  </aside>
+
+  <main id="main">
+   <div id="termview">
+    <span class="topic" id="topic"></span>
+    <h2 id="name"></h2>
+    <div class="tr" id="tr"></div>
+    <div class="detail">
+      <div>
+        <div class="audio">
+          <button class="play" id="play" type="button">
+            <svg viewBox="0 0 16 16" id="playicon"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>
+            <span id="playlbl">Լսել</span>
+          </button>
+          <span class="astatus" id="astatus"></span>
+        </div>
+        <div class="box"><h3>Սահմանում</h3><p id="def"></p></div>
+        <div class="box"><h3>Հատկություն</h3><p id="prop"></p></div>
+      </div>
+      <div class="fig">
+        <div class="fighead">
+          <span class="hint" id="hint"></span>
+          <button class="reset" id="reset" type="button">↺ Սկզբնական տեսք</button>
+        </div>
+        <svg id="svg" viewBox="0 0 400 300" role="img" aria-label="Ինտերակտիվ գծագիր">
+          <defs>
+            <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M20 0V40M0 20H40" fill="none" stroke="#f1ece1" stroke-width="1"/>
+              <path d="M40 0H0V40" fill="none" stroke="#e6dfcf" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="400" height="300" fill="#fffdf8"/>
+          <rect width="400" height="300" fill="url(#grid)" id="gridrect"/>
+          <g id="scene"></g>
+        </svg>
+        <div class="params" id="params"></div>
+        <div class="readout" id="readout"></div>
+      </div>
+    </div>
+   </div>
+   <section id="aboutview" hidden>
+    <span class="topic">2026</span>
+    <h2>Նախագծի մասին</h2>
+    <div class="about-grid">
+      <div>
+        <div class="box"><p>«Երկրաչափական տերմինների բառարանը» 10-րդ դասարանի աշակերտների նախագծային աշխատանքն է։ Այստեղ հավաքված են հարթաչափության և տարածաչափության հիմնական տերմինները։ Յուրաքանչյուր տերմին ունի աշակերտների կատարմամբ ձայնագրություն, սահմանում և հատկություն, ռուսերեն և անգլերեն համարժեքներ, ինչպես նաև ինտերակտիվ մոդել, որը թույլ է տալիս «ձեռքով» ստուգել տերմինի հատկությունները։</p></div>
+        <div class="stats"><div class="stat"><b id="st-terms"></b><span>տերմին</span></div><div class="stat"><b id="st-topics"></b><span>թեմա</span></div><div class="stat"><b id="st-3d"></b><span>3D մոդել</span></div></div>
+        <div class="box"><h3>Նախագծի նպատակը</h3><ul>
+          <li>Ստեղծել երկրաչափական տերմինների ժամանակակից և մատչելի բառարան, որը միավորում է լսողական, տեքստային և տեսողական ընկալումը։</li>
+          <li>Օգնել աշակերտներին ոչ թե անգիր անել սահմանումները, այլ հասկանալ դրանք. ինտերակտիվ մոդելում փոխել պատկերը և տեսնել, թե որ հատկություններն են պահպանվում։</li>
+          <li>Ամրապնդել տերմինների ճիշտ հայերեն արտասանությունը և ծանոթացնել դրանց ռուսերեն և անգլերեն համարժեքներին։</li>
+          <li>Զարգացնել թիմային աշխատանքի, հետազոտական և թվային հմտությունները։</li></ul></div>
+        <div class="box"><h3>Ինչպես օգտվել</h3><ol>
+          <li>Ընտրիր տերմինը ձախ կողմի ցուցակից կամ գտիր այն որոնման միջոցով։</li>
+          <li>Սեղմիր «Լսել»՝ տերմինի ձայնագրությունը լսելու համար։</li>
+          <li>Քաշիր գծագրի նարնջագույն կետերը, մարմինները պտտիր մկնիկով կամ մատով, իսկ չափերը փոխիր սահիչներով։</li>
+          <li>Հետևիր թվերին գծագրի տակ և տես, թե ինչ է փոխվում, և ինչը մնում է անփոփոխ։</li></ol></div>
+      </div>
+      <div>
+        <div class="box"><h3>Դպրոց</h3><p>Այրումի միջնակարգ դպրոց, 10-րդ դասարան</p></div>
+        <div class="box"><h3>Ղեկավար</h3><p>Լիլիթ Գրիգորյան</p></div>
+        <div class="box"><h3>Հեղինակներ</h3><ul class="people"><li>Կարինա Բեջանյան</li><li>Էլիզա Հակոբյան</li><li>Արեն Բեջանյան</li><li>Կարեն Մարգարյան</li><li>Անի Խաչիկյան</li><li>Դավիթ Սիրադեղյան</li><li>Ալեքս Գալստյան</li><li>Արևիկ Ղազարյան</li><li>Մոնիկա Հարությունյան</li></ul></div>
+        <div class="box qr"><h3>Բացիր հեռախոսով</h3><svg width="150" height="150" version="1.1" viewBox="0 0 35 35" xmlns="http://www.w3.org/2000/svg"><path d="M1,1H2V2H1zM2,1H3V2H2zM3,1H4V2H3zM4,1H5V2H4zM5,1H6V2H5zM6,1H7V2H6zM7,1H8V2H7zM9,1H10V2H9zM12,1H13V2H12zM14,1H15V2H14zM18,1H19V2H18zM19,1H20V2H19zM20,1H21V2H20zM21,1H22V2H21zM22,1H23V2H22zM24,1H25V2H24zM27,1H28V2H27zM28,1H29V2H28zM29,1H30V2H29zM30,1H31V2H30zM31,1H32V2H31zM32,1H33V2H32zM33,1H34V2H33zM1,2H2V3H1zM7,2H8V3H7zM9,2H10V3H9zM11,2H12V3H11zM14,2H15V3H14zM19,2H20V3H19zM22,2H23V3H22zM24,2H25V3H24zM27,2H28V3H27zM33,2H34V3H33zM1,3H2V4H1zM3,3H4V4H3zM4,3H5V4H4zM5,3H6V4H5zM7,3H8V4H7zM12,3H13V4H12zM18,3H19V4H18zM20,3H21V4H20zM23,3H24V4H23zM25,3H26V4H25zM27,3H28V4H27zM29,3H30V4H29zM30,3H31V4H30zM31,3H32V4H31zM33,3H34V4H33zM1,4H2V5H1zM3,4H4V5H3zM4,4H5V5H4zM5,4H6V5H5zM7,4H8V5H7zM9,4H10V5H9zM10,4H11V5H10zM12,4H13V5H12zM13,4H14V5H13zM15,4H16V5H15zM16,4H17V5H16zM17,4H18V5H17zM21,4H22V5H21zM23,4H24V5H23zM27,4H28V5H27zM29,4H30V5H29zM30,4H31V5H30zM31,4H32V5H31zM33,4H34V5H33zM1,5H2V6H1zM3,5H4V6H3zM4,5H5V6H4zM5,5H6V6H5zM7,5H8V6H7zM10,5H11V6H10zM12,5H13V6H12zM14,5H15V6H14zM15,5H16V6H15zM21,5H22V6H21zM25,5H26V6H25zM27,5H28V6H27zM29,5H30V6H29zM30,5H31V6H30zM31,5H32V6H31zM33,5H34V6H33zM1,6H2V7H1zM7,6H8V7H7zM10,6H11V7H10zM15,6H16V7H15zM18,6H19V7H18zM19,6H20V7H19zM20,6H21V7H20zM21,6H22V7H21zM22,6H23V7H22zM25,6H26V7H25zM27,6H28V7H27zM33,6H34V7H33zM1,7H2V8H1zM2,7H3V8H2zM3,7H4V8H3zM4,7H5V8H4zM5,7H6V8H5zM6,7H7V8H6zM7,7H8V8H7zM9,7H10V8H9zM11,7H12V8H11zM13,7H14V8H13zM15,7H16V8H15zM17,7H18V8H17zM19,7H20V8H19zM21,7H22V8H21zM23,7H24V8H23zM25,7H26V8H25zM27,7H28V8H27zM28,7H29V8H28zM29,7H30V8H29zM30,7H31V8H30zM31,7H32V8H31zM32,7H33V8H32zM33,7H34V8H33zM9,8H10V9H9zM10,8H11V9H10zM12,8H13V9H12zM13,8H14V9H13zM15,8H16V9H15zM18,8H19V9H18zM21,8H22V9H21zM23,8H24V9H23zM24,8H25V9H24zM1,9H2V10H1zM3,9H4V10H3zM4,9H5V10H4zM6,9H7V10H6zM7,9H8V10H7zM8,9H9V10H8zM11,9H12V10H11zM15,9H16V10H15zM18,9H19V10H18zM19,9H20V10H19zM20,9H21V10H20zM22,9H23V10H22zM25,9H26V10H25zM27,9H28V10H27zM30,9H31V10H30zM32,9H33V10H32zM33,9H34V10H33zM1,10H2V11H1zM2,10H3V11H2zM3,10H4V11H3zM4,10H5V11H4zM5,10H6V11H5zM6,10H7V11H6zM8,10H9V11H8zM9,10H10V11H9zM12,10H13V11H12zM17,10H18V11H17zM20,10H21V11H20zM21,10H22V11H21zM22,10H23V11H22zM23,10H24V11H23zM24,10H25V11H24zM27,10H28V11H27zM28,10H29V11H28zM30,10H31V11H30zM31,10H32V11H31zM33,10H34V11H33zM1,11H2V12H1zM2,11H3V12H2zM7,11H8V12H7zM10,11H11V12H10zM11,11H12V12H11zM12,11H13V12H12zM13,11H14V12H13zM15,11H16V12H15zM17,11H18V12H17zM18,11H19V12H18zM24,11H25V12H24zM25,11H26V12H25zM26,11H27V12H26zM28,11H29V12H28zM29,11H30V12H29zM30,11H31V12H30zM32,11H33V12H32zM33,11H34V12H33zM1,12H2V13H1zM3,12H4V13H3zM4,12H5V13H4zM6,12H7V13H6zM10,12H11V13H10zM11,12H12V13H11zM12,12H13V13H12zM14,12H15V13H14zM15,12H16V13H15zM16,12H17V13H16zM19,12H20V13H19zM20,12H21V13H20zM27,12H28V13H27zM28,12H29V13H28zM30,12H31V13H30zM32,12H33V13H32zM5,13H6V14H5zM7,13H8V14H7zM9,13H10V14H9zM10,13H11V14H10zM11,13H12V14H11zM19,13H20V14H19zM20,13H21V14H20zM23,13H24V14H23zM24,13H25V14H24zM25,13H26V14H25zM28,13H29V14H28zM29,13H30V14H29zM30,13H31V14H30zM32,13H33V14H32zM4,14H5V15H4zM9,14H10V15H9zM11,14H12V15H11zM12,14H13V15H12zM13,14H14V15H13zM14,14H15V15H14zM17,14H18V15H17zM18,14H19V15H18zM19,14H20V15H19zM25,14H26V15H25zM28,14H29V15H28zM30,14H31V15H30zM31,14H32V15H31zM32,14H33V15H32zM2,15H3V16H2zM3,15H4V16H3zM5,15H6V16H5zM7,15H8V16H7zM9,15H10V16H9zM11,15H12V16H11zM13,15H14V16H13zM15,15H16V16H15zM16,15H17V16H16zM17,15H18V16H17zM19,15H20V16H19zM22,15H23V16H22zM23,15H24V16H23zM27,15H28V16H27zM28,15H29V16H28zM29,15H30V16H29zM4,16H5V17H4zM8,16H9V17H8zM11,16H12V17H11zM12,16H13V17H12zM13,16H14V17H13zM14,16H15V17H14zM15,16H16V17H15zM17,16H18V17H17zM19,16H20V17H19zM20,16H21V17H20zM21,16H22V17H21zM22,16H23V17H22zM24,16H25V17H24zM25,16H26V17H25zM26,16H27V17H26zM27,16H28V17H27zM28,16H29V17H28zM29,16H30V17H29zM30,16H31V17H30zM31,16H32V17H31zM3,17H4V18H3zM5,17H6V18H5zM7,17H8V18H7zM8,17H9V18H8zM10,17H11V18H10zM15,17H16V18H15zM16,17H17V18H16zM19,17H20V18H19zM20,17H21V18H20zM22,17H23V18H22zM23,17H24V18H23zM24,17H25V18H24zM26,17H27V18H26zM27,17H28V18H27zM29,17H30V18H29zM31,17H32V18H31zM3,18H4V19H3zM6,18H7V19H6zM8,18H9V19H8zM10,18H11V19H10zM14,18H15V19H14zM16,18H17V19H16zM18,18H19V19H18zM21,18H22V19H21zM22,18H23V19H22zM23,18H24V19H23zM24,18H25V19H24zM25,18H26V19H25zM26,18H27V19H26zM27,18H28V19H27zM29,18H30V19H29zM30,18H31V19H30zM33,18H34V19H33zM3,19H4V20H3zM4,19H5V20H4zM5,19H6V20H5zM7,19H8V20H7zM8,19H9V20H8zM12,19H13V20H12zM13,19H14V20H13zM14,19H15V20H14zM16,19H17V20H16zM18,19H19V20H18zM23,19H24V20H23zM25,19H26V20H25zM26,19H27V20H26zM27,19H28V20H27zM28,19H29V20H28zM29,19H30V20H29zM31,19H32V20H31zM32,19H33V20H32zM1,20H2V21H1zM2,20H3V21H2zM4,20H5V21H4zM6,20H7V21H6zM9,20H10V21H9zM11,20H12V21H11zM12,20H13V21H12zM14,20H15V21H14zM17,20H18V21H17zM20,20H21V21H20zM21,20H22V21H21zM24,20H25V21H24zM25,20H26V21H25zM26,20H27V21H26zM29,20H30V21H29zM32,20H33V21H32zM33,20H34V21H33zM1,21H2V22H1zM2,21H3V22H2zM5,21H6V22H5zM6,21H7V22H6zM7,21H8V22H7zM9,21H10V22H9zM11,21H12V22H11zM14,21H15V22H14zM15,21H16V22H15zM19,21H20V22H19zM20,21H21V22H20zM21,21H22V22H21zM22,21H23V22H22zM23,21H24V22H23zM24,21H25V22H24zM25,21H26V22H25zM30,21H31V22H30zM31,21H32V22H31zM32,21H33V22H32zM33,21H34V22H33zM1,22H2V23H1zM2,22H3V23H2zM4,22H5V23H4zM9,22H10V23H9zM12,22H13V23H12zM15,22H16V23H15zM16,22H17V23H16zM19,22H20V23H19zM24,22H25V23H24zM27,22H28V23H27zM30,22H31V23H30zM31,22H32V23H31zM33,22H34V23H33zM5,23H6V24H5zM7,23H8V24H7zM8,23H9V24H8zM14,23H15V24H14zM17,23H18V24H17zM19,23H20V24H19zM24,23H25V24H24zM25,23H26V24H25zM26,23H27V24H26zM29,23H30V24H29zM32,23H33V24H32zM33,23H34V24H33zM2,24H3V25H2zM3,24H4V25H3zM5,24H6V25H5zM9,24H10V25H9zM10,24H11V25H10zM11,24H12V25H11zM13,24H14V25H13zM14,24H15V25H14zM17,24H18V25H17zM20,24H21V25H20zM26,24H27V25H26zM28,24H29V25H28zM30,24H31V25H30zM32,24H33V25H32zM1,25H2V26H1zM4,25H5V26H4zM6,25H7V26H6zM7,25H8V26H7zM8,25H9V26H8zM9,25H10V26H9zM10,25H11V26H10zM14,25H15V26H14zM15,25H16V26H15zM16,25H17V26H16zM18,25H19V26H18zM21,25H22V26H21zM23,25H24V26H23zM25,25H26V26H25zM26,25H27V26H26zM27,25H28V26H27zM28,25H29V26H28zM29,25H30V26H29zM9,26H10V27H9zM10,26H11V27H10zM11,26H12V27H11zM12,26H13V27H12zM14,26H15V27H14zM16,26H17V27H16zM17,26H18V27H17zM18,26H19V27H18zM20,26H21V27H20zM22,26H23V27H22zM24,26H25V27H24zM25,26H26V27H25zM29,26H30V27H29zM30,26H31V27H30zM1,27H2V28H1zM2,27H3V28H2zM3,27H4V28H3zM4,27H5V28H4zM5,27H6V28H5zM6,27H7V28H6zM7,27H8V28H7zM9,27H10V28H9zM10,27H11V28H10zM11,27H12V28H11zM20,27H21V28H20zM21,27H22V28H21zM22,27H23V28H22zM24,27H25V28H24zM25,27H26V28H25zM27,27H28V28H27zM29,27H30V28H29zM1,28H2V29H1zM7,28H8V29H7zM9,28H10V29H9zM11,28H12V29H11zM12,28H13V29H12zM13,28H14V29H13zM14,28H15V29H14zM16,28H17V29H16zM17,28H18V29H17zM20,28H21V29H20zM21,28H22V29H21zM22,28H23V29H22zM23,28H24V29H23zM24,28H25V29H24zM25,28H26V29H25zM29,28H30V29H29zM30,28H31V29H30zM31,28H32V29H31zM32,28H33V29H32zM33,28H34V29H33zM1,29H2V30H1zM3,29H4V30H3zM4,29H5V30H4zM5,29H6V30H5zM7,29H8V30H7zM10,29H11V30H10zM11,29H12V30H11zM12,29H13V30H12zM13,29H14V30H13zM14,29H15V30H14zM15,29H16V30H15zM16,29H17V30H16zM18,29H19V30H18zM20,29H21V30H20zM21,29H22V30H21zM24,29H25V30H24zM25,29H26V30H25zM26,29H27V30H26zM27,29H28V30H27zM28,29H29V30H28zM29,29H30V30H29zM31,29H32V30H31zM32,29H33V30H32zM33,29H34V30H33zM1,30H2V31H1zM3,30H4V31H3zM4,30H5V31H4zM5,30H6V31H5zM7,30H8V31H7zM9,30H10V31H9zM10,30H11V31H10zM11,30H12V31H11zM13,30H14V31H13zM19,30H20V31H19zM20,30H21V31H20zM21,30H22V31H21zM23,30H24V31H23zM24,30H25V31H24zM28,30H29V31H28zM33,30H34V31H33zM1,31H2V32H1zM3,31H4V32H3zM4,31H5V32H4zM5,31H6V32H5zM7,31H8V32H7zM9,31H10V32H9zM12,31H13V32H12zM15,31H16V32H15zM19,31H20V32H19zM20,31H21V32H20zM23,31H24V32H23zM27,31H28V32H27zM28,31H29V32H28zM1,32H2V33H1zM7,32H8V33H7zM11,32H12V33H11zM16,32H17V33H16zM17,32H18V33H17zM18,32H19V33H18zM19,32H20V33H19zM20,32H21V33H20zM23,32H24V33H23zM24,32H25V33H24zM25,32H26V33H25zM27,32H28V33H27zM28,32H29V33H28zM29,32H30V33H29zM30,32H31V33H30zM33,32H34V33H33zM1,33H2V34H1zM2,33H3V34H2zM3,33H4V34H3zM4,33H5V34H4zM5,33H6V34H5zM6,33H7V34H6zM7,33H8V34H7zM9,33H10V34H9zM11,33H12V34H11zM12,33H13V34H12zM14,33H15V34H14zM16,33H17V34H16zM17,33H18V34H17zM18,33H19V34H18zM22,33H23V34H22zM24,33H25V34H24zM26,33H27V34H26zM27,33H28V34H27zM29,33H30V34H29zM31,33H32V34H31z" id="qr-path" fill="#1f2a44" fill-opacity="1" fill-rule="nonzero" stroke="none"/></svg><small>lilitgrigoryantfa-dot.github.io/bararan</small></div>
+      </div>
+    </div>
+   </section>
+    <footer>Ձայնագրությունները կատարել են Այրումի միջնակարգ դպրոցի 10-րդ դասարանի աշակերտները։ Երկարությունները ցույց են տրված պայմանական միավորներով (ցանցի մեծ վանդակի կողմը = 1)։</footer>
+  </main>
+</div>
+
+<script>
+/* ---------- վեկտորային օգնականներ ---------- */
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1]], add=(a,b)=>[a[0]+b[0],a[1]+b[1]], mul=(a,k)=>[a[0]*k,a[1]*k];
+const len=a=>Math.hypot(a[0],a[1]), unit=a=>{const l=len(a)||1;return [a[0]/l,a[1]/l]};
+const perp=a=>[-a[1],a[0]];
+const mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2], dist=(a,b)=>len(sub(a,b));
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1], cross=(a,b)=>a[0]*b[1]-a[1]*b[0];
+const ang=(V,P,Q)=>{const u=unit(sub(P,V)),w=unit(sub(Q,V));return Math.acos(Math.max(-1,Math.min(1,dot(u,w))))*180/Math.PI};
+const footT=(P,A,B)=>{const d=sub(B,A);return dot(sub(P,A),d)/(dot(d,d)||1)};
+const foot=(P,A,B)=>add(A,mul(sub(B,A),footT(P,A,B)));
+const onCircle=(c,r)=>p=>{const u=len(sub(p,c))<1e-6?[1,0]:unit(sub(p,c));return add(c,mul(u,r))};
+const deg=p=>(Math.atan2(p[1],p[0])*180/Math.PI+360)%360;
+const fmt=(x,n=1)=>{const r=Math.round(x*10**n)/10**n;return (Object.is(r,-0)?0:r).toFixed(Math.abs(r-Math.round(r))<1e-9?0:n).replace('.',',').replace('-','−')};
+const U=40; const L=(a,b)=>fmt(dist(a,b)/U,2);
+const vc=(p,q)=>[Math.round((q[0]-p[0])/U*100)/100,Math.round((p[1]-q[1])/U*100)/100];
+const vstr=v=>`{${fmt(v[0])}; ${fmt(v[1])}}`;
+const V=s=>`<span class="v">${s}</span>`;
+const rich=s=>s.replace(/\[\[(.+?)\]\]/g,(m,a)=>V(a));
+const C0=[200,150], R0=108;
+const COL={ink:'#1f2a44',geo:'#0f7b72',geo2:'#6741d9',acc:'#d9480f',muted:'#8a90a0'};
+
+/* ---------- 2D գծող ---------- */
+class Draw{
+  constructor(){this.s=''}
+  f(p){return p[0].toFixed(1)+' '+p[1].toFixed(1)}
+  seg(p,q,c='base'){this.s+=`<path class="${c}" d="M${this.f(p)}L${this.f(q)}"/>`}
+  line(p,q,c){const u=unit(sub(q,p));this.seg(sub(p,mul(u,1200)),add(p,mul(u,1200)),c)}
+  ray(p,q,c){this.seg(p,add(p,mul(unit(sub(q,p)),1200)),c)}
+  poly(ps,c='tri'){this.s+=`<path class="${c}" d="M${ps.map(p=>this.f(p)).join('L')}Z"/>`}
+  pline(ps,c='base'){this.s+=`<path class="${c}" d="M${ps.map(p=>this.f(p)).join('L')}"/>`}
+  circle(c,r,cl='base'){this.s+=`<circle class="${cl}" cx="${c[0]}" cy="${c[1]}" r="${r}"/>`}
+  dot(p,c='gdot',r=4.5){this.s+=`<circle class="${c}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r}"/>`}
+  text(p,t,c='lbl'){this.s+=`<text class="${c}" x="${p[0].toFixed(1)}" y="${p[1].toFixed(1)}">${t}</text>`}
+  label(p,t,from,c='lbl',off=19){const u=from&&dist(p,from)>1e-6?unit(sub(p,from)):[0,-1];this.text(add(p,mul(u,off)),t,c)}
+  vlabel(p,t,c='lbl'){this.text(p,t,c);this.text(add(p,[0,-12]),'→',c+' sm')}
+  angle(V,P,Q,r,c){const u=unit(sub(P,V)),w=unit(sub(Q,V)),a=add(V,mul(u,r)),b=add(V,mul(w,r));
+    const sw=cross(u,w)>0?1:0;
+    this.s+=`<path class="${c}" d="M${this.f(V)}L${this.f(a)}A${r} ${r} 0 0 ${sw} ${this.f(b)}Z"/>`}
+  arcC(c,r,startDeg,span,cl,mode){const s=startDeg*Math.PI/180,e=(startDeg+span)*Math.PI/180;
+    const a=[c[0]+r*Math.cos(s),c[1]+r*Math.sin(s)],b=[c[0]+r*Math.cos(e),c[1]+r*Math.sin(e)];
+    const arc=`A${r} ${r} 0 ${span>180?1:0} 1 ${this.f(b)}`;
+    this.s+=`<path class="${cl}" d="${mode==='wedge'?'M'+this.f(c)+'L'+this.f(a)+arc+'Z':mode==='chord'?'M'+this.f(a)+arc+'Z':'M'+this.f(a)+arc}"/>`}
+  right(V,P,Q,s=13){const u=mul(unit(sub(P,V)),s),w=mul(unit(sub(Q,V)),s);
+    this.s+=`<path class="rmark" d="M${this.f(add(V,u))}L${this.f(add(add(V,u),w))}L${this.f(add(V,w))}"/>`}
+  tick(p,q,n=1){const m=mid(p,q),u=unit(sub(q,p)),nr=perp(u);
+    for(let i=0;i<n;i++){const o=add(m,mul(u,(i-(n-1)/2)*6));this.seg(sub(o,mul(nr,7)),add(o,mul(nr,7)),'tick')}}
+  par(p,q,n=1){const m=mid(p,q),u=unit(sub(q,p)),nr=perp(u);
+    for(let i=0;i<n;i++){const o=add(m,mul(u,(i-(n-1)/2)*7+3));this.pline([add(sub(o,mul(u,7)),mul(nr,6)),o,sub(sub(o,mul(u,7)),mul(nr,6))],'base')}}
+  arrow(p,q,col=COL.geo,w=3,op=1){if(dist(p,q)<1)return;const u=unit(sub(q,p)),n=perp(u),hl=Math.min(13,dist(p,q)*.6),b=sub(q,mul(u,hl));
+    this.s+=`<g opacity="${op}"><path d="M${this.f(p)}L${this.f(b)}" stroke="${col}" stroke-width="${w}" stroke-linecap="round" fill="none"/><path d="M${this.f(q)}L${this.f(add(b,mul(n,5.5+w/2)))}L${this.f(sub(b,mul(n,5.5+w/2)))}Z" fill="${col}"/></g>`}
+  axes(O=[80,240]){this.arrow([10,O[1]],[392,O[1]],COL.muted,1.6);this.arrow([O[0],292],[O[0],8],COL.muted,1.6);
+    for(let x=O[0]%U;x<392;x+=U)if(x!==O[0]&&x>12){this.seg([x,O[1]-4],[x,O[1]+4],'axis');this.text([x,O[1]+14],fmt((x-O[0])/U),'lbl sm')}
+    for(let y=O[1]%U;y<292;y+=U)if(y!==O[1]&&y>12){this.seg([O[0]-4,y],[O[0]+4,y],'axis');this.text([O[0]-14,y],fmt((O[1]-y)/U),'lbl sm')}
+    this.text([386,O[1]-14],'x','lbl sm');this.text([O[0]+14,14],'y','lbl sm');this.text([O[0]-12,O[1]+14],'O','lbl sm')}
+}
+
+/* ---------- 3D գծող ---------- */
+class Draw3 extends Draw{
+  constructor(rot,scale){super();this.yaw=rot.yaw;this.pitch=rot.pitch;this.sc=scale}
+  P(v){const cy=Math.cos(this.yaw),sy=Math.sin(this.yaw),cp=Math.cos(this.pitch),sp=Math.sin(this.pitch);
+    const x1=v[0]*cy+v[2]*sy,z1=-v[0]*sy+v[2]*cy;const y2=v[1]*cp-z1*sp,z2=v[1]*sp+z1*cp;
+    return [200+x1*this.sc,158-y2*this.sc,z2]}
+  R(v){const p=this.P(v);return [(p[0]-200)/this.sc,(158-p[1])/this.sc,p[2]]}
+  seg3(a,b,c='base'){this.seg(this.P(a),this.P(b),c)}
+  pl3(vs,c='thin'){this.pline(vs.map(v=>this.P(v)),c)}
+  arrow3(a,b,col,w){this.arrow(this.P(a),this.P(b),col,w)}
+  dot3(v,c='gdot',r=4.5){this.dot(this.P(v),c,r)}
+  label3(v,t,c='lbl'){const p=this.P(v),o=this.P([0,0,0]);this.label(p,t,o,c,15)}
+  solid(Vs,F,names){
+    const R=Vs.map(v=>this.R(v)),cen=R.reduce((s,v)=>[s[0]+v[0]/R.length,s[1]+v[1]/R.length,s[2]+v[2]/R.length],[0,0,0]);
+    const vis=F.map(f=>{const a=R[f[0]],b=R[f[1]],c=R[f[2]];const u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],w=[c[0]-a[0],c[1]-a[1],c[2]-a[2]];
+      let n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];
+      const fc=f.reduce((s,i)=>[s[0]+R[i][0]/f.length,s[1]+R[i][1]/f.length,s[2]+R[i][2]/f.length],[0,0,0]);
+      if(n[0]*(fc[0]-cen[0])+n[1]*(fc[1]-cen[1])+n[2]*(fc[2]-cen[2])<0)n=n.map(x=>-x);return n[2]>1e-6});
+    const E=new Map();F.forEach((f,fi)=>f.forEach((i,j)=>{const k=f[(j+1)%f.length],key=Math.min(i,k)+'-'+Math.max(i,k);E.set(key,(E.get(key)||false)||vis[fi])}));
+    const P2=Vs.map(v=>this.P(v));
+    E.forEach((v,key)=>{if(!v){const [i,k]=key.split('-').map(Number);this.seg(P2[i],P2[k],'hid')}});
+    F.forEach((f,fi)=>{if(vis[fi])this.poly(f.map(i=>P2[i]),'face')});
+    E.forEach((v,key)=>{if(v){const [i,k]=key.split('-').map(Number);this.seg(P2[i],P2[k],'edge')}});
+    if(names){const pc=this.P(Vs.reduce((s,v)=>[s[0]+v[0]/Vs.length,s[1]+v[1]/Vs.length,s[2]+v[2]/Vs.length],[0,0,0]));
+      names.forEach((t,i)=>{if(t)this.label(P2[i],t,pc,'lbl',15)})}
+    return {E:E.size,F:F.length,V:Vs.length}}
+  ring(r,y,N=72){return [...Array(N)].map((_,i)=>{const t=2*Math.PI*i/N;return [r*Math.cos(t),y,r*Math.sin(t)]})}
+  revolve(r1,y0,r2,y1,N=72){
+    const B=this.ring(r1,y0,N),T=this.ring(r2,y1,N),PB=B.map(v=>this.P(v)),PT=T.map(v=>this.P(v));
+    const lat=[...Array(N)].map((_,i)=>{const t=2*Math.PI*(i+.5)/N;return this.R([Math.cos(t)*(y1-y0),r1-r2,Math.sin(t)*(y1-y0)])[2]>0});
+    const vb=this.R([0,-1,0])[2]>0,vt=this.R([0,1,0])[2]>0;
+    for(let i=0;i<N;i++)if(lat[i]){const j=(i+1)%N;this.poly([PB[i],PB[j],PT[j],PT[i]],'solidfill')}
+    if(vb&&r1>0)this.poly(PB,'solidfill2');if(vt&&r2>0)this.poly(PT,'solidfill2');
+    const sil=[];
+    for(let i=0;i<N;i++){const j=(i+1)%N;
+      this.seg(PB[i],PB[j],(lat[i]||vb)?'edge':'hid');if(r2>0)this.seg(PT[i],PT[j],(lat[i]||vt)?'edge':'hid');
+      if(lat[i]!==lat[(i+N-1)%N]){sil.push(i);this.seg(PB[i],PT[i],'edge')}}
+    return {B,T,sil}}
+  sphere(R){const c=this.P([0,0,0]);this.s+=`<circle class="solidfill" cx="${c[0]}" cy="${c[1]}" r="${R*this.sc}"/>`;
+    const E=this.ring(R,0,96);for(let i=0;i<96;i++){const j=(i+1)%96,m=[(E[i][0]+E[j][0])/2,0,(E[i][2]+E[j][2])/2];this.seg3(E[i],E[j],this.R(m)[2]>0?'edge':'hid')}
+    this.s+=`<circle class="edge" cx="${c[0]}" cy="${c[1]}" r="${R*this.sc}"/>`}
+}
+const d3=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
+function triFaces(Vs,e){const F=[],n=Vs.length,ok=(i,j)=>Math.abs(d3(Vs[i],Vs[j])-e)<1e-6;
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(ok(i,j))for(let k=j+1;k<n;k++)if(ok(i,k)&&ok(j,k))F.push([i,j,k]);return F}
+function prismData(base,shift){const n=base.length,Vs=[...base,...base.map(v=>[v[0]+shift[0],v[1]+shift[1],v[2]+shift[2]])];
+  const F=[[...Array(n).keys()],[...Array(n).keys()].map(i=>i+n)];for(let i=0;i<n;i++)F.push([i,(i+1)%n,(i+1)%n+n,i+n]);return {Vs,F}}
+function boxData(a,b,c){return prismData([[-a/2,-c/2,-b/2],[a/2,-c/2,-b/2],[a/2,-c/2,b/2],[-a/2,-c/2,b/2]],[0,c,0])}
+</script>
+<script src="terms.js"></script>
+<script src="terms2.js"></script>
+<script>
+/* ---------- Վիճակ և ցուցադրում ---------- */
+const TOPICS={all:'Բոլորը',ang:'Անկյուններ',tri:'Եռանկյուն',poly:'Բազմանկյուններ',circ:'Շրջանագիծ և շրջան',sim:'Նմանություն',sym:'Համաչափություն',trig:'Եռանկյունաչափություն',coord:'Կոորդինատներ',vec:'Վեկտորներ',solid:'Մարմիններ'};
+const coll=new Intl.Collator('hy');TERMS.sort((a,b)=>coll.compare(a.sort||a.name,b.sort||b.name));
+const $=id=>document.getElementById(id);
+let cur=TERMS[0], state={}, prm={}, rot={yaw:-.55,pitch:.38}, topic='all', dragging=null, rotating=null, audio=null;
+const clone=o=>JSON.parse(JSON.stringify(o));
+
+function renderList(){
+  const q=$('q').value.trim().toLowerCase();
+  const items=TERMS.filter(t=>(topic==='all'||t.topic===topic)&&
+    (!q||[t.name,t.ru,t.en,t.id].some(s=>s.toLowerCase().includes(q))));
+  $('count').textContent=items.length+' տերմին';
+  $('list').innerHTML=items.length?items.map(t=>`<li><a href="#${t.id}" class="${t===cur?'active':''}">${t.name}<small>${TOPICS[t.topic]}</small></a></li>`).join('')
+    :'<li class="empty">Ոչինչ չի գտնվել</li>';
+}
+function renderChips(){
+  $('chips').innerHTML=Object.entries(TOPICS).filter(([k])=>k==='all'||TERMS.some(t=>t.topic===k)).map(([k,v])=>`<button class="chip ${k===topic?'on':''}" data-k="${k}" type="button">${v}</button>`).join('');
+}
+function renderParams(){
+  const ps=cur.params||[];
+  $('params').innerHTML=ps.map(p=>p.opts
+    ?`<div class="prm" style="grid-template-columns:150px 1fr"><span>${p.label}</span><div class="seg">${p.opts.map((o,i)=>`<button type="button" data-k="${p.k}" data-v="${i}" class="${prm[p.k]===i?'on':''}">${o}</button>`).join('')}</div></div>`
+    :`<label class="prm"><span>${p.label}</span><input type="range" data-k="${p.k}" min="${p.min}" max="${p.max}" step="${p.step}" value="${prm[p.k]}"><output>${fmt(prm[p.k],2)}</output></label>`).join('');
+}
+function renderFig(){
+  let d,rows;
+  if(cur.kind==='3d'){d=new Draw3(rot,cur.scale||42);rows=cur.draw(prm,d);}
+  else{d=new Draw();rows=cur.draw(state,d,prm);
+    const ks=Object.keys(state);
+    const ctr=cur.center?cur.center(state):mul(ks.reduce((s,k)=>add(s,state[k]),[0,0]),1/ks.length);
+    if(!cur.nolabels)ks.forEach(k=>d.label(state[k],k,ctr));
+    ks.forEach(k=>{const p=state[k];d.s+=`<g class="handle" data-k="${k}"><circle class="hit" cx="${p[0]}" cy="${p[1]}" r="18"/><circle class="pt" cx="${p[0]}" cy="${p[1]}" r="7.5"/></g>`});}
+  $('scene').innerHTML=d.s;
+  $('svg').classList.toggle('rot',cur.kind==='3d');
+  $('readout').innerHTML=rows.map(([a,b])=>`<div class="ro"><span>${rich(a)}</span><b>${rich(String(b))}</b></div>`).join('');
+}
+function setPlay(playing){
+  $('playlbl').textContent=playing?'Դադար':'Լսել';
+  $('playicon').innerHTML=playing?'<path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/>':'<path d="M4 2.5v11l9-5.5z" fill="currentColor"/>';
+}
+function setupAudio(){
+  if(audio){audio.pause();audio.removeAttribute('src');}
+  setPlay(false);$('play').disabled=false;$('astatus').textContent='';
+  const a=new Audio();audio=a;a.preload='metadata';
+  a.addEventListener('error',()=>{if(audio!==a)return;$('play').disabled=true;$('astatus').textContent='Ձայնագրությունը դեռ ավելացված չէ';});
+  a.addEventListener('ended',()=>setPlay(false));
+  a.addEventListener('pause',()=>setPlay(false));
+  a.addEventListener('play',()=>setPlay(true));
+  a.src=(cur.audio||cur.id)+'.mp3';
+}
+function resetFig(){
+  state=clone(cur.pts||{});prm={};(cur.params||[]).forEach(p=>prm[p.k]=p.val);rot={yaw:-.55,pitch:.38};
+  if(cur.fix)cur.fix(state,null);renderParams();renderFig();
+}
+function showAbout(){
+  if(audio)audio.pause();$('termview').hidden=true;$('aboutview').hidden=false;$('aboutbtn').classList.add('on');
+  $('st-terms').textContent=TERMS.length;$('st-topics').textContent=new Set(TERMS.map(t=>t.topic)).size;$('st-3d').textContent=TERMS.filter(t=>t.kind==='3d').length;
+  cur=null;renderList();if(innerWidth<=900)$('main').scrollIntoView({block:'start'});
+}
+function show(id){
+  if(id==='nakhagci-masin')return showAbout();
+  $('termview').hidden=false;$('aboutview').hidden=true;$('aboutbtn').classList.remove('on');
+  cur=TERMS.find(t=>t.id===id)||TERMS[0];
+  $('topic').textContent=TOPICS[cur.topic];$('name').textContent=cur.name;
+  $('tr').innerHTML=`ռուս.՝ <b>${cur.ru}</b> · անգլ.՝ <b>${cur.en}</b>`;
+  $('def').innerHTML=rich(cur.def);$('prop').innerHTML=rich(cur.prop);
+  $('hint').textContent=cur.hint||(cur.kind==='3d'?'Քաշիր գծագիրը՝ պտտելու համար։':'Քաշիր նարնջագույն կետերը։');
+  $('gridrect').style.display=cur.kind==='3d'?'none':'';
+  renderList();resetFig();setupAudio();
+  if(innerWidth<=900&&location.hash)$('main').scrollIntoView({block:'start'});
+}
+
+$('play').addEventListener('click',()=>{if(!audio)return;
+  if(audio.paused)audio.play().catch(()=>{$('astatus').textContent='Չհաջողվեց միացնել ձայնը';});else audio.pause();});
+$('reset').addEventListener('click',resetFig);
+$('q').addEventListener('input',renderList);
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;topic=b.dataset.k;renderChips();renderList();});
+$('params').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;prm[k]=+e.target.value;e.target.nextElementSibling.textContent=fmt(prm[k],2);renderFig();});
+$('params').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;prm[b.dataset.k]=+b.dataset.v;renderParams();renderFig();});
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+
+const svg=$('svg');
+function toSvg(e){const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const r=pt.matrixTransform(svg.getScreenCTM().inverse());return [r.x,r.y]}
+svg.addEventListener('pointerdown',e=>{
+  if(cur.kind==='3d'){rotating={x:e.clientX,y:e.clientY,yaw:rot.yaw,pitch:rot.pitch};svg.classList.add('dragging');svg.setPointerCapture(e.pointerId);e.preventDefault();return}
+  const h=e.target.closest('.handle');if(!h)return;dragging=h.dataset.k;svg.classList.add('dragging');svg.setPointerCapture(e.pointerId);e.preventDefault();});
+svg.addEventListener('pointermove',e=>{
+  if(rotating){const k=400/svg.getBoundingClientRect().width;rot.yaw=rotating.yaw+(e.clientX-rotating.x)*k*.012;rot.pitch=Math.max(-1.45,Math.min(1.45,rotating.pitch+(e.clientY-rotating.y)*k*.012));renderFig();return}
+  if(!dragging)return;let p=toSvg(e);
+  p=[Math.max(14,Math.min(386,p[0])),Math.max(14,Math.min(286,p[1]))];
+  if(cur.snap)p=[Math.min(360,Math.max(40,Math.round(p[0]/U)*U)),Math.min(280,Math.max(40,Math.round(p[1]/U)*U))];
+  state[dragging]=p;if(cur.fix)cur.fix(state,dragging);renderFig();});
+const stop=()=>{dragging=null;rotating=null;svg.classList.remove('dragging')};
+svg.addEventListener('pointerup',stop);svg.addEventListener('pointercancel',stop);
+
+renderChips();show(location.hash.slice(1)||TERMS[0].id);
+</script>
+</body>
+</html>
